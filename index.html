@@ -1,93 +1,156 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#24150f">
+  <meta name="description" content="معجنات وبيتزا شامنا - طعم طيب ومحضر بمحبة">
   <title>معجنات وبيتزا شامنا</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="معجنات وبيتزا شامنا">
-      <span class="brand-mark">ش</span>
-      <span><strong>معجنات وبيتزا شامنا</strong><small>طعم طيب… من القلب</small></span>
-    </a>
-    <nav>
-      <a href="#home">الرئيسية</a>
-      <a href="#categories">الأقسام</a>
-      <a href="#contact">تواصل معنا</a>
-    </nav>
-    <a class="order-top" href="https://wa.me/963959508729" target="_blank" rel="noopener">اطلب عبر واتساب</a>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <span class="eyebrow">أهلاً وسهلاً فيكم</span>
-        <h1>معجنات وبيتزا<br><em>شامنا</em></h1>
-        <p>منختار الطيب… ومنقدّمه بمحبة.</p>
-        <a class="gold-button" href="#categories">تصفّح المنيو <span>←</span></a>
-      </div>
-      <div class="hero-stamp"><span>طازة</span><b>كل يوم</b></div>
-    </section>
+<header class="topbar">
+  <a class="brand" href="#home">
+    <span class="brand-mark">ش</span>
+    <span>
+      <strong>شامنا</strong>
+      <small>معجنات وبيتزا</small>
+    </span>
+  </a>
 
-    <section class="section categories" id="categories">
-      <div class="section-heading">
-        <span class="eyebrow">منيو شامنا</span>
-        <h2>اختار القسم اللي بتحبه</h2>
-        <p>تصفّح الأصناف والأسعار، واطلب مباشرة.</p>
-      </div>
-      <div class="category-grid">
-        <button class="category-card active" data-category="pastries">
-          <span class="category-icon">🥐</span><span class="category-name">قسم المعجنات</span>
-          <small>أصناف طيبة وأسعار واضحة</small><span class="category-arrow">←</span>
-        </button>
-        <button class="category-card" data-category="pizza">
-          <span class="category-icon">🍕</span><span class="category-name">قسم البيتزا</span>
-          <small>بيتزا طازجة بأحجام ونكهات متنوعة</small><span class="category-arrow">←</span>
-        </button>
-      </div>
-    </section>
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#categories">الأقسام</a>
+    <a href="#contact">تواصل معنا</a>
+  </nav>
 
-    <section class="section menu-section" id="menu">
-      <div class="menu-head">
-        <div><span class="eyebrow">اختياراتنا</span><h2 id="menu-title">قسم المعجنات</h2></div>
-        <span class="menu-count" id="menu-count">13 صنف</span>
-      </div>
-      <div class="product-grid" id="product-list"></div>
-      <div class="pizza-soon" id="pizza-soon" hidden></div>
-    </section>
+  <a class="order-top" href="https://wa.me/963959508729" target="_blank">
+    اطلب الآن
+  </a>
+</header>
 
-    <section class="contact-section" id="contact">
-      <div>
-        <span class="eyebrow">نحنا بالخدمة</span>
-        <h2>جوعان؟ خلّي طلبك علينا</h2>
-        <p>للطلب والاستفسار تواصل مع أبو خالد مباشرة.</p>
-      </div>
-      <a class="gold-button whatsapp" href="https://wa.me/963959508729" target="_blank" rel="noopener">اطلب واتساب <span>↗</span></a>
-      <a class="gold-button" href="tel:+963983163930">اتصل بخدمة الزبائن 📞</a>
-      <a class="gold-button" href="https://www.facebook.com/share/1CXehTt8Sz/" target="_blank" rel="noopener">تابعونا على فيسبوك</a>
-    </section>
-  </main>
+<main>
 
-  <footer>
-    <div class="footer-brand">معجنات وبيتزا شامنا</div>
-    <p>للطلب: <a href="tel:0959508729">0959508729</a></p>
-    <p class="credit">تصميم وبرمجة أحمد السالم </p>
-  </footer>
-
-  <div class="cart-float" id="cart-float" hidden>
-    <button id="open-cart">سلة الطلب <span id="cart-count">0</span></button>
+<section class="hero" id="home">
+  <div class="hero-shade"></div>
+  <div class="hero-content">
+    <span class="eyebrow">أهلاً وسهلاً فيكم</span>
+    <h1>شامنا<br><em>معجنات وبيتزا</em></h1>
+    <p>طعم طيب، ومكونات منتقاة، ومحضّر بمحبة.</p>
+    <a class="gold-button" href="#categories">تصفح المنيو</a>
   </div>
-  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
-  <aside class="cart-panel" id="cart-panel" aria-label="سلة الطلب" aria-hidden="true">
-    <div class="cart-header"><h3>طلبك من شامنا</h3><button id="close-cart" aria-label="إغلاق">×</button></div>
-    <div id="cart-items" class="cart-items"><p class="empty-cart">لسه ما أضفت أصناف.</p></div>
-    <div class="cart-total"><span>المجموع</span><strong id="cart-total">0 ل.س</strong></div>
-    <button class="checkout" id="checkout">إرسال الطلب عبر واتساب</button>
-  </aside>
-  <script src="script.js"></script>
+</section>
+
+<section class="section categories" id="categories">
+  <div class="section-heading">
+    <span class="eyebrow">منيو شامنا</span>
+    <h2>اختار القسم اللي بتحبه</h2>
+    <p>تصفح الأصناف والأسعار واطلب مباشرة.</p>
+  </div>
+
+  <div class="category-grid">
+
+    <button class="category-card active" data-category="pastries">
+      <span class="category-icon">🥐</span>
+      <span class="category-name">قسم المعجنات</span>
+      <small>أصناف طيبة وأسعار واضحة</small>
+      <span class="category-arrow">←</span>
+    </button>
+
+    <button class="category-card" data-category="pizza">
+      <span class="category-icon">🍕</span>
+      <span class="category-name">قسم البيتزا</span>
+      <small>بيتزا طازجة بأحجام ونكهات متنوعة</small>
+      <span class="category-arrow">←</span>
+    </button>
+
+  </div>
+</section>
+
+<section class="section menu-section" id="menu">
+  <div class="menu-head">
+    <div>
+      <span class="eyebrow">اختيارات شامنا</span>
+      <h2 id="menu-title">قسم المعجنات</h2>
+    </div>
+    <span class="menu-count" id="menu-count">13 صنف</span>
+  </div>
+
+  <div class="product-grid" id="product-list"></div>
+  <div class="pizza-soon" id="pizza-soon" hidden></div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div>
+    <span class="eyebrow">نحنا بالخدمة</span>
+    <h2>جوعان؟ طلبك علينا</h2>
+    <p>للطلب والاستفسار تواصل مع أبو خالد مباشرة.</p>
+  </div>
+
+  <a class="gold-button whatsapp"
+     href="https://wa.me/963959508729"
+     target="_blank">
+    اطلب عبر واتساب
+  </a>
+
+  <a class="gold-button" href="tel:0983163930">
+    اتصل بخدمة الزبائن
+  </a>
+
+  <a class="gold-button"
+     href="https://www.facebook.com/share/1CXehTt8Sz/"
+     target="_blank">
+    صفحة شامنا على فيسبوك
+  </a>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-brand">معجنات وبيتزا شامنا</div>
+  <p>
+    للطلب:
+    <a href="tel:0959508729">0959508729</a>
+  </p>
+  <p class="credit">تصميم وبرمجة أحمد السالم</p>
+</footer>
+
+<div class="cart-float" id="cart-float" hidden>
+  <button id="open-cart">
+    <span id="cart-count">0</span>
+    سلة الطلب
+  </button>
+</div>
+
+<div class="cart-backdrop" id="cart-backdrop" hidden></div>
+
+<aside class="cart-panel" id="cart-panel"
+       aria-label="سلة الطلب" aria-hidden="true">
+
+  <div class="cart-header">
+    <h3>طلبك من شامنا</h3>
+    <button id="close-cart" aria-label="إغلاق">×</button>
+  </div>
+
+  <div id="cart-items" class="cart-items">
+    <p class="empty-cart">لسه ما أضفت أصناف.</p>
+  </div>
+
+  <div class="cart-total">
+    <strong>المجموع:</strong>
+    <span id="cart-total">0 ل.س</span>
+  </div>
+
+  <button class="checkout" id="checkout">
+    إرسال الطلب عبر واتساب
+  </button>
+
+</aside>
+
+<script src="script.js"></script>
+
 </body>
 </html>
