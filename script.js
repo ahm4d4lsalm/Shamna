@@ -35,7 +35,8 @@ function renderProducts() {
   list.innerHTML = currentProducts.map((p, i) => `
     <article class="product-card">
       <div class="product-photo">
-        <img src="${p.image}" alt="${p.name}" loading="lazy">
+        <img src="${p.image}" alt="${p.name}" loading="lazy"
+             onerror="this.style.display='none'">
       </div>
       <div class="product-info">
         <h3>${p.name}</h3>
@@ -100,66 +101,83 @@ function addToCart(index) {
 function updateCart() {
   const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
 
-  document.getElementById("cart-count").textContent = totalQty;
-  document.getElementById("cart-float").hidden = totalQty === 0;
+  const cartCount = document.getElementById("cart-count");
+  const cartFloat = document.getElementById("cart-float");
+  const cartItems = document.getElementById("cart-items");
+  const cartTotal = document.getElementById("cart-total");
 
-  document.getElementById("cart-items").innerHTML = cart.length
-    ? cart.map((item, i) => `
-      <div class="cart-line">
-        <span>${item.name} × ${item.qty}<br>
-        <b>${item.price * item.qty} ل.س</b></span>
-        <button aria-label="حذف ${item.name}" data-remove="${i}">×</button>
-      </div>
-    `).join("")
-    : '<p class="empty-cart">لسه ما أضفت أصناف.</p>';
+  if (cartCount) cartCount.textContent = totalQty;
+  if (cartFloat) cartFloat.hidden = totalQty === 0;
 
-  document.getElementById("cart-total").textContent =
-    cart.reduce((sum, item) => sum + item.price * item.qty, 0) + " ل.س";
+  if (cartItems) {
+    cartItems.innerHTML = cart.length
+      ? cart.map((item, i) => `
+        <div class="cart-line">
+          <span>${item.name} × ${item.qty}<br>
+          <b>${item.price * item.qty} ل.س</b></span>
+          <button data-remove="${i}">×</button>
+        </div>
+      `).join("")
+      : '<p class="empty-cart">لسه ما أضفت أصناف.</p>';
 
-  document.querySelectorAll("[data-remove]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      cart.splice(Number(btn.dataset.remove), 1);
-      updateCart();
+    cartItems.querySelectorAll("[data-remove]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        cart.splice(Number(btn.dataset.remove), 1);
+        updateCart();
+      });
     });
-  });
+  }
+
+  if (cartTotal) {
+    cartTotal.textContent =
+      cart.reduce((sum, item) => sum + item.price * item.qty, 0) + " ل.س";
+  }
 }
 
 const panel = document.getElementById("cart-panel");
 const backdrop = document.getElementById("cart-backdrop");
 
 function openCart() {
-  panel.classList.add("open");
-  panel.setAttribute("aria-hidden", "false");
-  backdrop.hidden = false;
+  if (panel) panel.classList.add("open");
+  if (backdrop) backdrop.hidden = false;
 }
 
 function closeCart() {
-  panel.classList.remove("open");
-  panel.setAttribute("aria-hidden", "true");
-  backdrop.hidden = true;
+  if (panel) panel.classList.remove("open");
+  if (backdrop) backdrop.hidden = true;
 }
 
-document.getElementById("open-cart").addEventListener("click", openCart);
-document.getElementById("close-cart").addEventListener("click", closeCart);
-backdrop.addEventListener("click", closeCart);
+const openButton = document.getElementById("open-cart");
+const closeButton = document.getElementById("close-cart");
 
-document.getElementById("checkout").addEventListener("click", () => {
-  if (!cart.length) {
-    alert("أضف صنفاً إلى الطلب أولاً.");
-    return;
-  }
+if (openButton) openButton.addEventListener("click", openCart);
+if (closeButton) closeButton.addEventListener("click", closeCart);
+if (backdrop) backdrop.addEventListener("click", closeCart);
 
-  const lines = cart.map(item =>
-    `• ${item.name} × ${item.qty} = ${item.price * item.qty} ل.س`
-  ).join("\n");
+const checkout = document.getElementById("checkout");
 
-  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const message = `مرحبا شامنا، بدي اطلب:\n${lines}\nالمجموع: ${total} ل.س`;
+if (checkout) {
+  checkout.addEventListener("click", () => {
+    if (!cart.length) {
+      alert("أضف صنفاً إلى الطلب أولاً.");
+      return;
+    }
 
-  window.open(
-    "https://wa.me/963959508729?text=" + encodeURIComponent(message),
-    "_blank"
-  );
-});
+    const lines = cart.map(item =>
+      `• ${item.name} × ${item.qty} = ${item.price * item.qty} ل.س`
+    ).join("\n");
+
+    const total = cart.reduce(
+      (sum, item) => sum + item.price * item.qty, 0
+    );
+
+    const message = `مرحبا شامنا، بدي اطلب:\n${lines}\nالمجموع: ${total} ل.س`;
+
+    window.open(
+      "https://wa.me/963959508729?text=" + encodeURIComponent(message),
+      "_blank"
+    );
+  });
+}
 
 renderProducts();
