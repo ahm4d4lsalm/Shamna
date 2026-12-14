@@ -1,37 +1,38 @@
+
 const pastries = [
-  {name:"شيش",price:70,image:"assets/shish.jpg"},
-  {name:"محمرة",price:25,image:"assets/muhammara.jpg"},
-  {name:"جبنة سنفورة",price:50,image:"assets/cheese-sanfoura.jpg"},
-  {name:"سجق",price:50,image:"assets/sausage.jpg"},
-  {name:"بيتزا صغيرة",price:50,image:"assets/mini-pizza.jpg"},
-  {name:"محمرة بالقشقوان",price:50,image:"assets/muhammara-kashkawan.jpg"},
-  {name:"زعتر",price:25,image:"assets/zaatar.jpg"},
-  {name:"جبنة شامية",price:25,image:"assets/shami-cheese.jpg"},
-  {name:"زيتون",price:20,image:"assets/olive.jpg"},
-  {name:"جبنة برك",price:20,image:"assets/cheese-borek.jpg"},
-  {name:"قشقوان",price:50,image:"assets/kashkawan.jpg"},
-  {name:"شوكولا",price:30,image:"assets/chocolate.jpg"},
-  {name:"لحم بعجين",price:30,image:"assets/lahm-bil-ajin.jpg"}
+  {name:"شيش",price:70,image:"shish.jpg"},
+  {name:"محمرة",price:25,image:"muhammara.jpg"},
+  {name:"جبنة سنفورة",price:50,image:"cheese-sanfoura.jpg"},
+  {name:"سجق",price:50,image:"sausage.jpg"},
+  {name:"بيتزا صغيرة",price:50,image:"mini-pizza.jpg"},
+  {name:"محمرة بالقشقوان",price:50,image:"muhammara-kashkawan.jpg"},
+  {name:"زعتر",price:25,image:"zaatar.jpg"},
+  {name:"جبنة شامية",price:25,image:"shami-cheese.jpg"},
+  {name:"زيتون",price:20,image:"olive.jpg"},
+  {name:"جبنة برك",price:20,image:"cheese-borek.jpg"},
+  {name:"قشقوان",price:50,image:"kashkawan.jpg"},
+  {name:"شوكولا",price:30,image:"chocolate.jpg"},
+  {name:"لحم بعجين",price:30,image:"lahm-bil-ajin.jpg"}
 ];
 
 const pizzas = [
-  {name:"بيتزا عائلي فصول",price:850,image:"assets/pizza-family-seasons.jpg"},
-  {name:"بيتزا متر فصول",price:1450,image:"assets/pizza-meter-seasons.jpg"},
-  {name:"بيتزا متر خضار",price:1200,image:"assets/pizza-meter-vegetables.jpg"},
-  {name:"بيتزا عائلي خضار",price:600,image:"assets/pizza-family-vegetables.jpg"},
-  {name:"بيتزا وسط خضار",price:250,image:"assets/pizza-medium-vegetables.jpg"}
+  {name:"بيتزا عائلي فصول",price:850,image:"pizza-family-seasons.jpg"},
+  {name:"بيتزا متر فصول",price:1450,image:"pizza-meter-seasons.jpg"},
+  {name:"بيتزا متر خضار",price:1200,image:"pizza-meter-vegetables.jpg"},
+  {name:"بيتزا عائلي خضار",price:600,image:"pizza-family-vegetables.jpg"},
+  {name:"بيتزا وسط خضار",price:250,image:"pizza-medium-vegetables.jpg"}
 ];
 
-const list=document.getElementById("product-list");
-const title=document.getElementById("menu-title");
-const count=document.getElementById("menu-count");
-const pizzaSoon=document.getElementById("pizza-soon");
+const list = document.getElementById("product-list");
+const title = document.getElementById("menu-title");
+const count = document.getElementById("menu-count");
+const pizzaSoon = document.getElementById("pizza-soon");
 
-let cart=[];
-let currentProducts=pastries;
+let cart = [];
+let currentProducts = pastries;
 
-function renderProducts(){
-  list.innerHTML=currentProducts.map((p,i)=>`
+function renderProducts() {
+  list.innerHTML = currentProducts.map((p, i) => `
     <article class="product-card">
       <div class="product-photo">
         <img src="${p.image}" alt="${p.name}" loading="lazy">
@@ -46,114 +47,117 @@ function renderProducts(){
     </article>
   `).join("");
 
-  list.querySelectorAll(".add-btn").forEach(btn=>{
-    btn.addEventListener("click",()=>{
+  list.querySelectorAll(".add-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
       addToCart(Number(btn.dataset.index));
     });
   });
 }
 
-function selectCategory(category){
-  document.querySelectorAll(".category-card").forEach(btn=>{
-    btn.classList.toggle("active",btn.dataset.category===category);
+function selectCategory(category) {
+  document.querySelectorAll(".category-card").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.category === category);
   });
 
-  if(category==="pastries"){
-    currentProducts=pastries;
-    title.textContent="قسم المعجنات";
-    count.textContent="13 صنف";
-  }else{
-    currentProducts=pizzas;
-    title.textContent="قسم البيتزا";
-    count.textContent="5 أصناف";
+  if (category === "pastries") {
+    currentProducts = pastries;
+    title.textContent = "قسم المعجنات";
+    count.textContent = "13 صنف";
+  } else {
+    currentProducts = pizzas;
+    title.textContent = "قسم البيتزا";
+    count.textContent = "5 أصناف";
   }
 
-  list.hidden=false;
-  if(pizzaSoon) pizzaSoon.hidden=true;
+  list.hidden = false;
+  if (pizzaSoon) pizzaSoon.hidden = true;
 
   renderProducts();
   document.getElementById("menu").scrollIntoView({behavior:"smooth"});
 }
 
-document.querySelectorAll(".category-card").forEach(btn=>{
-  btn.addEventListener("click",()=>{
+document.querySelectorAll(".category-card").forEach(btn => {
+  btn.addEventListener("click", () => {
     selectCategory(btn.dataset.category);
   });
 });
 
-function addToCart(index){
-  const item=currentProducts[index];
-  if(!item)return;
+function addToCart(index) {
+  const item = currentProducts[index];
+  if (!item) return;
 
-  const found=cart.find(x=>x.name===item.name);
+  const found = cart.find(x => x.name === item.name);
 
-  if(found) found.qty++;
-  else cart.push({...item,qty:1});
+  if (found) {
+    found.qty++;
+  } else {
+    cart.push({...item, qty:1});
+  }
 
   updateCart();
 }
 
-function updateCart(){
-  const totalQty=cart.reduce((sum,item)=>sum+item.qty,0);
+function updateCart() {
+  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
 
-  document.getElementById("cart-count").textContent=totalQty;
-  document.getElementById("cart-float").hidden=totalQty===0;
+  document.getElementById("cart-count").textContent = totalQty;
+  document.getElementById("cart-float").hidden = totalQty === 0;
 
-  document.getElementById("cart-items").innerHTML=cart.length
-    ?cart.map((item,i)=>`
+  document.getElementById("cart-items").innerHTML = cart.length
+    ? cart.map((item, i) => `
       <div class="cart-line">
         <span>${item.name} × ${item.qty}<br>
-        <b>${item.price*item.qty} ل.س</b></span>
+        <b>${item.price * item.qty} ل.س</b></span>
         <button aria-label="حذف ${item.name}" data-remove="${i}">×</button>
       </div>
     `).join("")
-    :'<p class="empty-cart">لسه ما أضفت أصناف.</p>';
+    : '<p class="empty-cart">لسه ما أضفت أصناف.</p>';
 
-  document.getElementById("cart-total").textContent=
-    cart.reduce((sum,item)=>sum+item.price*item.qty,0)+" ل.س";
+  document.getElementById("cart-total").textContent =
+    cart.reduce((sum, item) => sum + item.price * item.qty, 0) + " ل.س";
 
-  document.querySelectorAll("[data-remove]").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      cart.splice(Number(btn.dataset.remove),1);
+  document.querySelectorAll("[data-remove]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      cart.splice(Number(btn.dataset.remove), 1);
       updateCart();
     });
   });
 }
 
-const panel=document.getElementById("cart-panel");
-const backdrop=document.getElementById("cart-backdrop");
+const panel = document.getElementById("cart-panel");
+const backdrop = document.getElementById("cart-backdrop");
 
-function openCart(){
+function openCart() {
   panel.classList.add("open");
-  panel.setAttribute("aria-hidden","false");
-  backdrop.hidden=false;
+  panel.setAttribute("aria-hidden", "false");
+  backdrop.hidden = false;
 }
 
-function closeCart(){
+function closeCart() {
   panel.classList.remove("open");
-  panel.setAttribute("aria-hidden","true");
-  backdrop.hidden=true;
+  panel.setAttribute("aria-hidden", "true");
+  backdrop.hidden = true;
 }
 
-document.getElementById("open-cart").addEventListener("click",openCart);
-document.getElementById("close-cart").addEventListener("click",closeCart);
-backdrop.addEventListener("click",closeCart);
+document.getElementById("open-cart").addEventListener("click", openCart);
+document.getElementById("close-cart").addEventListener("click", closeCart);
+backdrop.addEventListener("click", closeCart);
 
-document.getElementById("checkout").addEventListener("click",()=>{
-  if(!cart.length){
+document.getElementById("checkout").addEventListener("click", () => {
+  if (!cart.length) {
     alert("أضف صنفاً إلى الطلب أولاً.");
     return;
   }
 
-  const lines=cart.map(item=>
-    `• ${item.name} × ${item.qty} = ${item.price*item.qty} ل.س`
+  const lines = cart.map(item =>
+    `• ${item.name} × ${item.qty} = ${item.price * item.qty} ل.س`
   ).join("\n");
 
-  const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
-  const message=`مرحبا شامنا، بدي اطلب:\n${lines}\nالمجموع: ${total} ل.س`;
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const message = `مرحبا شامنا، بدي اطلب:\n${lines}\nالمجموع: ${total} ل.س`;
 
   window.open(
-    "https://wa.me/963959508729?text="+encodeURIComponent(message),
+    "https://wa.me/963959508729?text=" + encodeURIComponent(message),
     "_blank"
   );
 });
