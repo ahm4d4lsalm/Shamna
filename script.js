@@ -12,7 +12,11 @@ const pastries = [
   {name:"جبنة برك",price:20,image:"cheese-borek.jpg"},
   {name:"قشقوان",price:50,image:"kashkawan.jpg"},
   {name:"شوكولا",price:30,image:"chocolate.jpg"},
-  {name:"لحم بعجين",price:30,image:"lahm-bil-ajin.jpg"}
+  {name:"لحم بعجين",price:30,image:"lahm-bil-ajin.jpg"},
+  {name:"جبنة كيري",price:30,image:"kiri-cheese.jpg"},
+  {name:"سناسل",price:200,image:"sanasel.jpg"},
+  {name:"شرحات عالعجين",price:null,image:"sherehat-ala-ajeen.jpg"},
+  {name:"مرتديلا",price:50,image:"mortadella.jpg"}
 ];
 
 const pizzas = [
@@ -31,6 +35,14 @@ const pizzaSoon = document.getElementById("pizza-soon");
 let cart = [];
 let currentProducts = pastries;
 
+function askPrice(item) {
+  const message = `مرحبا شامنا، بدي اسأل عن سعر ${item.name}`;
+  window.open(
+    "https://wa.me/963959508729?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+}
+
 function renderProducts() {
   list.innerHTML = currentProducts.map((p, i) => `
     <article class="product-card">
@@ -41,8 +53,16 @@ function renderProducts() {
       <div class="product-info">
         <h3>${p.name}</h3>
         <div class="product-bottom">
-          <span class="price">${p.price} <small>ل.س</small></span>
-          <button class="add-btn" data-index="${i}">أضف للطلب +</button>
+          ${
+            p.price === null
+              ? '<span class="price">السعر عبر واتساب</span>'
+              : `<span class="price">${p.price} <small>ل.س</small></span>`
+          }
+          ${
+            p.price === null
+              ? `<button class="add-btn ask-price" data-index="${i}">اسأل عن السعر</button>`
+              : `<button class="add-btn" data-index="${i}">أضف للطلب +</button>`
+          }
         </div>
       </div>
     </article>
@@ -50,7 +70,14 @@ function renderProducts() {
 
   list.querySelectorAll(".add-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      addToCart(Number(btn.dataset.index));
+      const item = currentProducts[Number(btn.dataset.index)];
+      if (!item) return;
+
+      if (item.price === null) {
+        askPrice(item);
+      } else {
+        addToCart(Number(btn.dataset.index));
+      }
     });
   });
 }
@@ -63,7 +90,7 @@ function selectCategory(category) {
   if (category === "pastries") {
     currentProducts = pastries;
     title.textContent = "قسم المعجنات";
-    count.textContent = "13 صنف";
+    count.textContent = "17 صنف";
   } else {
     currentProducts = pizzas;
     title.textContent = "قسم البيتزا";
@@ -85,7 +112,7 @@ document.querySelectorAll(".category-card").forEach(btn => {
 
 function addToCart(index) {
   const item = currentProducts[index];
-  if (!item) return;
+  if (!item || item.price === null) return;
 
   const found = cart.find(x => x.name === item.name);
 
@@ -100,7 +127,6 @@ function addToCart(index) {
 
 function updateCart() {
   const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-
   const cartCount = document.getElementById("cart-count");
   const cartFloat = document.getElementById("cart-float");
   const cartItems = document.getElementById("cart-items");
