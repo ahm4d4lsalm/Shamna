@@ -75,3 +75,62 @@ button:hover {
 .product-card {
   border-color: #f2c5c5 !important;
 }
+/* SHAMNA - Official Red & Yellow Colors */
+:root {
+  --dark: #8f1018;
+  --brown: #b51d2a;
+  --gold: #ffd91a;
+  --cream: #fff1ed;
+  --muted: #f3c9c5;
+}
+
+body {
+  background: #fff5f2 !important;
+}
+
+.topbar,
+footer {
+  background: #9f1420 !important;
+  color: #fff !important;
+}
+
+.brand-mark {
+  background: #ffd91a !important;
+  color: #8f1018 !important;
+}
+
+.hero {
+  background: linear-gradient(135deg, #a91120, #e32936, #bd1425) !important;
+}
+
+.menu-section {
+  background: #fff1ed !important;
+}
+
+.pizza-soon {
+  background: #fff5f2 !important;
+}
+
+.contact-section {
+  background: linear-gradient(135deg, #a91120, #d92332) !important;
+  color: white !important;
+}
+
+.add-btn,
+.cart-float button,
+.checkout {
+  background: #e51c2b !important;
+  color: white !important;
+}
+
+.product-card {
+  border-color: #e9a5a5 !important;
+}
+
+.price {
+  color: #bd1425 !important;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
