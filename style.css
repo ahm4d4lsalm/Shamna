@@ -14,3 +14,64 @@ footer{background:#20130e;color:#eee0ca;text-align:center;padding:30px 15px 22px
 @media(max-width:850px){.topbar{padding:0 4%;height:72px}nav{gap:13px;font-size:11px}.order-top{padding:9px 12px;font-size:10px}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product-photo{height:170px}.hero{min-height:420px}}
 @media(max-width:600px){.topbar{height:auto;min-height:70px;flex-wrap:wrap;padding:10px 4%;gap:8px}.brand strong{font-size:14px}.brand-mark{width:39px;height:39px}nav{order:3;width:100%;justify-content:center;border-top:1px solid #ffffff18;padding-top:7px}.order-top{margin-right:auto}.hero{min-height:390px;padding:50px 7%;background-position:58% center}.hero h1{font-size:48px}.hero-stamp{left:7%;bottom:24px;width:75px;height:75px}.section{padding:48px 5%}.section-heading h2,.menu-head h2{font-size:24px}.category-grid{gap:12px}.category-card{padding:16px 12px;grid-template-columns:38px 1fr 15px;gap:0 7px}.category-icon{font-size:27px}.category-name{font-size:15px}.category-card small{font-size:10px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-photo{height:145px}.product-info{padding:10px}.product-info h3{font-size:14px}.price{font-size:13px}.add-btn{padding:6px 9px;font-size:10px}.contact-section{margin:35px 5%;padding:25px 20px;align-items:flex-start;flex-direction:column}.contact-section h2{font-size:22px}.menu-head{align-items:center}}
   
+/* Shamna - Fiery Red Theme */
+:root {
+  --dark: #260609;
+  --brown: #8f1018;
+  --gold: #ff202b;
+  --cream: #fff0ed;
+  --muted: #d9b8b8;
+}
+
+body {
+  background: #fff5f3 !important;
+}
+
+.topbar {
+  background: #260609 !important;
+}
+
+.brand-mark {
+  background: #ed1725 !important;
+}
+
+nav a:hover {
+  color: #ff303b !important;
+}
+
+.hero {
+  background: linear-gradient(135deg, #31070b, #a80e1b, #ed1725) !important;
+}
+
+.menu-section {
+  background: #fff0ed !important;
+}
+
+.pizza-soon {
+  background: #fff5f3 !important;
+}
+
+.contact-section {
+  background: linear-gradient(135deg, #8f1018, #e51b2b) !important;
+  color: white !important;
+}
+
+footer {
+  background: #260609 !important;
+  color: #fff !important;
+}
+
+.add-btn,
+.cart-float button,
+.checkout {
+  background: #ed1725 !important;
+  color: white !important;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+.product-card {
+  border-color: #f2c5c5 !important;
+}
